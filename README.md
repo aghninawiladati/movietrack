@@ -1,17 +1,70 @@
-# movie_track
 
-A new Flutter project.
+# MovieTrack 🎬
 
-## Getting Started
+MovieTrack adalah aplikasi mobile berbasis Flutter yang digunakan untuk mencatat dan mengelola daftar film. Pengguna dapat menambahkan film, melihat detail film, mengubah informasi, menghapus film, serta mencari film berdasarkan judul.
 
-This project is a starting point for a Flutter application.
+## Identitas Pengembang
 
-A few resources to get you started if this is your first Flutter project:
+- **Nama:** Aghnina Wiladati
+- **Program Studi:** Sistem Informasi
+- **Aplikasi:** MovieTrack
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Fitur Aplikasi
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+- Dashboard untuk melihat ringkasan jumlah film.
+- Menambahkan film baru.
+- Melihat daftar dan detail film.
+- Mengedit informasi film.
+- Menghapus film dengan konfirmasi.
+- Mencari film berdasarkan judul.
+- Mengatur status film: Sudah Ditonton dan Belum Ditonton.
+- Menyimpan data secara permanen menggunakan SQLite.
+
+## Teknologi yang Digunakan
+
+- Flutter
+- Dart
+- SQLite
+- Provider
+- Android Studio / Visual Studio Code
+
+## Struktur Folder
+
+```text
+lib/
+├── models/
+├── providers/
+├── screens/
+├── services/
+├── widgets/
+└── main.dart
+```
+
+## Tampilan Aplikasi
+
+Screenshot aplikasi akan ditambahkan pada bagian ini.
+
+## Cara Menjalankan Aplikasi
+
+1. Clone repository ini.
+2. Buka folder proyek di Visual Studio Code.
+3. Jalankan perintah:
+
+```bash
+flutter pub get
+```
+
+4. Hubungkan perangkat Android.
+5. Jalankan aplikasi:
+
+```bash
+flutter run
+```
+
+## Download APK
+
+APK akan tersedia setelah proses build release selesai.
+
+## Video Presentasi
+
+Link video presentasi akan ditambahkan setelah selesai dibuat.
