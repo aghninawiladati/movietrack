@@ -6,9 +6,12 @@ MovieTrack adalah aplikasi mobile berbasis Flutter yang digunakan untuk mencatat
 ## Identitas Pengembang
 
 - **Nama:** Aghnina Wiladati
+- **NIM:** 701240102
 - **Program Studi:** Sistem Informasi
+- **Fakultas:** Fakultas Sains dan Teknologi
+- **Perguruan Tinggi:** UIN Sulthan Thaha Saifuddin Jambi
 - **Aplikasi:** MovieTrack
-
+  
 ## Fitur Aplikasi
 
 - Dashboard untuk melihat ringkasan jumlah film.
