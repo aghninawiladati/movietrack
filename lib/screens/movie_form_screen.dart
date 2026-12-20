@@ -22,6 +22,7 @@ class _MovieFormScreenState extends State<MovieFormScreen> {
   final yearController = TextEditingController();
 
   String status = 'Belum Ditonton';
+  bool isSaving = false;
 
   @override
   void initState() {
@@ -44,37 +45,61 @@ class _MovieFormScreenState extends State<MovieFormScreen> {
   }
 
   Future<void> saveMovie() async {
+    if (isSaving) return;
+
     if (!_formKey.currentState!.validate()) return;
+
+    setState(() {
+      isSaving = true;
+    });
 
     final movie = Movie(
       id: widget.movie?.id,
       title: titleController.text.trim(),
       genre: genreController.text.trim(),
-      year: int.parse(yearController.text),
+      year: int.parse(yearController.text.trim()),
       status: status,
     );
 
-    final provider = context.read<MovieProvider>();
+    try {
+      final provider = context.read<MovieProvider>();
 
-    if (widget.movie == null) {
-      await provider.addMovie(movie);
-    } else {
-      await provider.updateMovie(movie);
-    }
+      if (widget.movie == null) {
+        await provider.addMovie(movie);
+      } else {
+        await provider.updateMovie(movie);
+      }
 
-    if (!mounted) return;
+      if (!mounted) return;
 
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(
-          widget.movie == null
-              ? 'Film berhasil ditambahkan!'
-              : 'Film berhasil diperbarui!',
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            widget.movie == null
+                ? 'Film berhasil ditambahkan!'
+                : 'Film berhasil diperbarui!',
+          ),
         ),
-      ),
-    );
+      );
 
-    Navigator.pop(context);
+      Navigator.pop(context);
+    } catch (e) {
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            'Gagal menyimpan film. Silakan coba lagi.',
+          ),
+        ),
+      );
+    } finally {
+      if (mounted) {
+        setState(() {
+          isSaving = false;
+        });
+      }
+    }
   }
 
   @override
@@ -153,9 +178,10 @@ class _MovieFormScreenState extends State<MovieFormScreen> {
                     return 'Tahun rilis wajib diisi';
                   }
 
-                  final year = int.tryParse(value);
+                  final year = int.tryParse(value.trim());
 
-                  if (year == null || year < 1888 ||
+                  if (year == null ||
+                      year < 1888 ||
                       year > DateTime.now().year + 1) {
                     return 'Masukkan tahun rilis yang valid';
                   }
@@ -167,7 +193,7 @@ class _MovieFormScreenState extends State<MovieFormScreen> {
               const SizedBox(height: 15),
 
               DropdownButtonFormField<String>(
-              initialValue: status,
+                initialValue: status,
                 decoration: const InputDecoration(
                   labelText: 'Status Film',
                   prefixIcon: Icon(Icons.visibility),
@@ -197,10 +223,23 @@ class _MovieFormScreenState extends State<MovieFormScreen> {
               SizedBox(
                 width: double.infinity,
                 child: ElevatedButton.icon(
-                  onPressed: saveMovie,
-                  icon: const Icon(Icons.save),
+                  onPressed: isSaving ? null : saveMovie,
+                  icon: isSaving
+                      ? const SizedBox(
+                          width: 18,
+                          height: 18,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color: Colors.white,
+                          ),
+                        )
+                      : const Icon(Icons.save),
                   label: Text(
-                    isEditing ? 'Simpan Perubahan' : 'Simpan Film',
+                    isSaving
+                        ? 'Menyimpan...'
+                        : isEditing
+                            ? 'Simpan Perubahan'
+                            : 'Simpan Film',
                   ),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: const Color(0xFFB9A7E8),

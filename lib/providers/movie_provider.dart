@@ -8,18 +8,24 @@ class MovieProvider extends ChangeNotifier {
 
   bool _isLoading = false;
 
+  String? _errorMessage;
+
   List<Movie> get movies => _movies;
 
   bool get isLoading => _isLoading;
 
+  String? get errorMessage => _errorMessage;
+
   // Mengambil data film dari database
   Future<void> loadMovies() async {
     _isLoading = true;
+    _errorMessage = null;
     notifyListeners();
 
     try {
       _movies = await DatabaseHelper.instance.getAllMovies();
     } catch (e) {
+      _errorMessage = 'Gagal memuat data film. Silakan coba lagi.';
       debugPrint('Gagal mengambil data film: $e');
     }
 

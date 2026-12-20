@@ -36,6 +36,42 @@ class _MovieListScreenState extends State<MovieListScreen> {
       ),
       body: Consumer<MovieProvider>(
         builder: (context, provider, child) {
+          if (provider.isLoading) {
+            return const Center(
+              child: CircularProgressIndicator(
+                color: Color(0xFFB9A7E8),
+              ),
+            );
+          }
+
+          if (provider.errorMessage != null) {
+            return Center(
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(
+                      Icons.error_outline,
+                      size: 50,
+                      color: Colors.redAccent,
+                    ),
+                    const SizedBox(height: 12),
+                    Text(
+                      provider.errorMessage!,
+                      textAlign: TextAlign.center,
+                    ),
+                    const SizedBox(height: 16),
+                    ElevatedButton(
+                      onPressed: () => provider.loadMovies(),
+                      child: const Text('Coba Lagi'),
+                    ),
+                  ],
+                ),
+              ),
+            );
+          }
+
           final filteredMovies = provider.searchMovies(keyword);
 
           return Padding(
@@ -65,10 +101,15 @@ class _MovieListScreenState extends State<MovieListScreen> {
 
                 Expanded(
                   child: filteredMovies.isEmpty
-                      ? const Center(
+                      ? Center(
                           child: Text(
-                            'Film tidak ditemukan.',
-                            style: TextStyle(color: Colors.grey),
+                            provider.movies.isEmpty
+                                ? 'Belum ada film.\nYuk, tambahkan film pertamamu!'
+                                : 'Film tidak ditemukan.',
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(
+                              color: Colors.grey,
+                            ),
                           ),
                         )
                       : ListView.builder(
@@ -105,7 +146,8 @@ class _MovieListScreenState extends State<MovieListScreen> {
                                   Navigator.push(
                                     context,
                                     MaterialPageRoute(
-                                      builder: (_) => MovieDetailScreen(
+                                      builder: (_) =>
+                                          MovieDetailScreen(
                                         movie: movie,
                                       ),
                                     ),
