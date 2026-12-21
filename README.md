@@ -43,9 +43,20 @@ lib/
 └── main.dart
 ```
 
-## Tampilan Aplikasi
+### 1. Dashboard
+![Dashboard](dashboard.png)
 
-Screenshot aplikasi akan ditambahkan pada bagian ini.
+### 2. Daftar Film
+![Daftar Film](daftar_film.png)
+
+### 3. Form Tambah Film
+![Form Tambah Film](form_film.png)
+
+### 4. Detail Film
+![Detail Film](detail_film.png)
+
+### 5. Pencarian Film
+![Pencarian Film](pencarian_film.png)
 
 ## Cara Menjalankan Aplikasi
 
