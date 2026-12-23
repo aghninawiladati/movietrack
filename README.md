@@ -43,6 +43,8 @@ lib/
 └── main.dart
 ```
 
+## Tampilan Aplikasi
+
 ### 1. Dashboard
 ![Dashboard](dashboard.png)
 
