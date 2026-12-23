@@ -7,6 +7,7 @@ MovieTrack adalah aplikasi mobile berbasis Flutter yang digunakan untuk mencatat
 
 - **Nama:** Aghnina Wiladati
 - **NIM:** 701240102
+- **Kelas:** SI 5D
 - **Program Studi:** Sistem Informasi
 - **Fakultas:** Fakultas Sains dan Teknologi
 - **Perguruan Tinggi:** UIN Sulthan Thaha Saifuddin Jambi
@@ -23,13 +24,22 @@ MovieTrack adalah aplikasi mobile berbasis Flutter yang digunakan untuk mencatat
 - Mengatur status film: Sudah Ditonton dan Belum Ditonton.
 - Menyimpan data secara permanen menggunakan SQLite.
 
-## Teknologi yang Digunakan
+## Teknologi dan Paket
 
-- Flutter
-- Dart
-- SQLite
-- Provider
-- Android Studio / Visual Studio Code
+- **Framework:** Flutter
+- **Bahasa Pemrograman:** Dart
+- **Database:** SQLite
+- **State Management:** Provider
+- **Paket yang Digunakan:**
+  - sqflite
+  - path
+  - provider
+  - cupertino_icons
+  - flutter_test
+  - flutter_lints
+  - flutter_launcher_icons
+- **Versi Dart SDK:** ^3.13.4
+- **Versi Flutter:** 3.47.5
 
 ## Struktur Folder
 
@@ -46,19 +56,19 @@ lib/
 ## Tampilan Aplikasi
 
 ### 1. Dashboard
-![Dashboard](dashboard.png)
+![Dashboard](screenshots/dashboard.png)
 
 ### 2. Daftar Film
-![Daftar Film](daftar_film.png)
+![Daftar Film](screenshots/daftar_film.png)
 
 ### 3. Form Tambah Film
-![Form Tambah Film](form_film.png)
+![Form Tambah Film](screenshots/form_film.png)
 
 ### 4. Detail Film
-![Detail Film](detail_film.png)
+![Detail Film](screenshots/detail_film.png)
 
 ### 5. Pencarian Film
-![Pencarian Film](pencarian_film.png)
+![Pencarian Film](screenshots/pencarian_film.png)
 
 ## Cara Menjalankan Aplikasi
 
@@ -84,3 +94,13 @@ APK akan tersedia setelah proses build release selesai.
 ## Video Presentasi
 
 Link video presentasi akan ditambahkan setelah selesai dibuat.
+
+## Referensi
+
+- Flutter: https://flutter.dev
+- Dart: https://dart.dev
+- Provider: https://pub.dev/packages/provider
+- Sqflite: https://pub.dev/packages/sqflite
+- Path: https://pub.dev/packages/path
+- Cupertino Icons: https://pub.dev/packages/cupertino_icons
+- Flutter Launcher Icons: https://pub.dev/packages/flutter_launcher_icons
