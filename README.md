@@ -89,7 +89,9 @@ flutter run
 
 ## Download APK
 
-APK akan tersedia setelah proses build release selesai.
+## Download APK
+
+[Download MovieTrack v1.0.0](https://github.com/aghninawiladati/uas-mobile-701240102-movietrack/releases/tag/v1.0.0)
 
 ## Video Presentasi
 
